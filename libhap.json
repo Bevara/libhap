@@ -1,0 +1,52 @@
+{
+    "name": "libhap",
+    "Format": [
+        "Hap1",
+        "Hap5",
+        "HapY",
+        "HapM",
+        "HapA"
+    ],
+    "version": "1.0.0",
+    "description": "Hap video decoder",
+    "filters": [
+        "hapdec"
+    ],
+    "help": "This filter decodes Vidvox Hap video (Hap, Hap Alpha, Hap Q, Hap Q Alpha, Hap Alpha-only) found in QuickTime files, to RGB.",
+    "support": [
+        "video"
+    ],
+    "sources": "https://bevara.ddns.net/sources/libhap.accessor",
+    "filter_source": {
+        "hapdec": "dec_hap.c"
+    },
+    "extension": {},
+    "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8"
+    ],
+    "runtime": {
+        "hapdec": {
+            "outputs": [
+                {
+                    "property": "GF_PROP_PID_PIXFMT",
+                    "format": [
+                        "GF_PIXEL_RGB"
+                    ]
+                }
+            ]
+        }
+    },
+    "patents": {
+        "status": "royalty-free",
+        "note": "Hap (Vidvox, BSD-2 reference implementation); S3TC/DXT patents expired 2017-2018",
+        "checked": "2026-12-08"
+    }
+}
