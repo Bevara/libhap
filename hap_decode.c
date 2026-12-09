@@ -6,7 +6,8 @@
  *  The Vidvox Hap library (hap.c, BSD-2) undoes the framing and the Snappy
  *  stage and hands back the texture; bcdec (public domain / MIT) expands its
  *  4x4 blocks; this file turns those into RGB24, which is what the rest of
- *  the player's video path accepts (AGENTS.md, limit 1: no RGBA).
+ *  the player's video path accepts (an RGBA pid has no adaptation path to
+ *  writegen in this build).
  *
  *    Hap1  Hap           DXT1                    RGB as is
  *    Hap5  Hap Alpha     DXT5                    RGB, alpha dropped
@@ -56,7 +57,8 @@ struct HapRgbDecoder
 };
 
 /* The Hap library hands out one call per chunk so that a host can spread the
-   chunks over threads. Side modules have none (AGENTS.md, limit 4): run them
+   chunks over threads. Side modules have none - pthread_create starts
+   nothing in them: run them
    here, one after the other. */
 static void hap_rgb_sequential(HapDecodeWorkFunction function, void *p, unsigned int count, void *info)
 {

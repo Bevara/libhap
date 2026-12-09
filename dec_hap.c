@@ -14,10 +14,11 @@
  *  does not know, emits a pid whose codec id is the sample entry's 4CC along
  *  with the picture size. Those 4CCs - Hap1, Hap5, HapY, HapM, HapA - are
  *  what this filter declares as input, and the size is known at
- *  configure_pid, so the output geometry is announced there (AGENTS.md,
- *  limit 6).
+ *  configure_pid, so the output geometry is announced there: GPAC resolves
+ *  the graph at that point, before any data flows.
  *
- *  The output is RGB24 (AGENTS.md, limit 1): alpha is dropped, Hap
+ *  The output is RGB24 (an RGBA pid has no adaptation path to writegen in
+ *  this build): alpha is dropped, Hap
  *  Alpha-only comes out as grey. The decoding itself is in hap_decode.c,
  *  which knows nothing of GPAC.
  */
